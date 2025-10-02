@@ -3,14 +3,14 @@ import convertToICalendar from '@ohjelmistokehitys/calendar-converter'
 import { Calendar } from '@ohjelmistokehitys/calendar-converter/build/types';
 
 const app = new Hono()
-const URL = "https://lukkarit.haaga-helia.fi/rest/realization/sof009as3a-3009";
+const URL = "https://lukkarit.haaga-helia.fi/rest/realization/";
 
 app.get('/', (c) => {
   return c.text('Hello Hono!')
 })
 
-app.get('/course/sof009as3a-3009/', async (c) => {
-  const response = await fetch(URL)
+app.get('/course/:courseCode/', async (c) => {
+  const response = await fetch(URL + c.req.param("courseCode"))
 
   if (!response.ok) {
     return c.text(response.statusText, 400)
